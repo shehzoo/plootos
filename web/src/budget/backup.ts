@@ -10,6 +10,7 @@
 
 import { useCallback, useState } from 'preact/hooks'
 import type { Environment, ExportRecorded, MeResponse, RestoreLotResult } from '../../../shared/src/api'
+import { onParisDay } from '../../../shared/src/engine'
 import {
   buildExport,
   exportFileName,
@@ -28,7 +29,7 @@ import { messageOf, type Message } from './write'
  * A timestamp on the simulated day, when there is one (local and staging only): the reminder
  * compares the date of the last export with "today" (spec 3.8).
  */
-export const onDay = (timestamp: string, day: string | null) => (day ? `${day}${timestamp.slice(10)}` : timestamp)
+export const onDay = (timestamp: string, day: string | null) => (day ? onParisDay(timestamp, day) : timestamp)
 
 function download(name: string, text: string): void {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))

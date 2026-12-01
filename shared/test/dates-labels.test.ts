@@ -7,6 +7,7 @@ import {
   currentMonthInParis,
   lastDayOfMonth,
   normalizeBankLabel,
+  onParisDay,
   parseBankDate,
   suggestionKey,
   todayInParis,
@@ -34,6 +35,18 @@ describe('today and the current month, in Paris', () => {
     expect(todayInParis(new Date('2027-03-27T22:59:00Z'))).toBe('2027-03-27') // 23:59 UTC+1
     expect(todayInParis(new Date('2027-03-28T21:59:00Z'))).toBe('2027-03-28') // 23:59 UTC+2
     expect(todayInParis(new Date('2027-03-28T22:00:00Z'))).toBe('2027-03-29')
+  })
+})
+
+describe('an instant on a simulated day, in Paris', () => {
+  it.each([
+    ['2026-12-01T10:15:00.000Z', '2027-04-01', '2027-04-01T10:15:00.000Z'], // the time of day is kept
+    ['2026-12-01T22:50:00.000Z', '2027-04-01', '2027-03-31T22:50:00.000Z'], // 00:50 on 2 April in Paris otherwise
+    ['2026-12-01T23:30:00.000Z', '2027-02-28', '2027-02-27T23:30:00.000Z'], // winter: 00:30 on 1 March otherwise
+    ['2026-12-01T22:30:00.000Z', '2027-03-28', '2027-03-28T11:00:00.000Z'], // change of time: noon in Paris
+  ])('%s on %s is %s', (timestamp, day, expected) => {
+    expect(onParisDay(timestamp, day)).toBe(expected)
+    expect(todayInParis(new Date(onParisDay(timestamp, day)))).toBe(day)
   })
 })
 

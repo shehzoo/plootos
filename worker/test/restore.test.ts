@@ -16,7 +16,7 @@ import { assemble, budgetData, decodeData } from '../../shared/src/wire'
 import { CAT, euros, exampleSeedInput } from '../../shared/fixtures/example'
 import { seedSql, toSeed } from '../../shared/fixtures/seed'
 import { threeYearsSeedInput } from '../../shared/fixtures/three-years'
-import { Ledger } from '../../shared/src/engine'
+import { Ledger, todayInParis } from '../../shared/src/engine'
 import { createApp } from '../src/app'
 import { MAX_WRITE_BYTES } from '../src/security'
 import type { Bindings } from '../src/types'
@@ -231,7 +231,8 @@ describe('date of the last export', () => {
     const out = await post('/api/exports', {})
     expect(out.status).toBe(200)
     expect((await readAll()).lastExportAt).toBe(out.body.lastExportAt)
-    // On the simulated day (local and staging only), so that the reminder can be tested.
-    expect(String(out.body.lastExportAt).slice(0, 10)).toBe(APRIL_1)
+    // On the simulated day in Paris (local and staging only), so that the reminder can be tested,
+    // whatever the hour at which the test runs.
+    expect(todayInParis(new Date(String(out.body.lastExportAt)))).toBe(APRIL_1)
   })
 })

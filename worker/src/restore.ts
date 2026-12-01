@@ -17,6 +17,7 @@
 import { Hono } from 'hono'
 import { SCHEMA_VERSION, TABLE_COLUMNS, TABLE_NAMES, type ExportRecorded, type RestoreLotResult, type Row, type TableName } from '../../shared/src/api'
 import { environmentKind, isCell, isTimestamp, RESTORE_ORDER } from '../../shared/src/backup'
+import { onParisDay } from '../../shared/src/engine'
 import { EMPTY } from './catalog'
 import { BadRequest, catalogBatch, integer, readBody, route, type C } from './request'
 import { environmentOf, serverToday } from './today'
@@ -31,7 +32,7 @@ restore.post(
     const w = catalogBatch(c)
     // On the simulated day, when there is one (local and staging only), like the file itself.
     const today = serverToday(c)
-    const at = today.simulated ? `${today.today}${w.now.slice(10)}` : w.now
+    const at = today.simulated ? onParisDay(w.now, today.today) : w.now
     w.statement('UPDATE meta SET last_export_at = ? WHERE id = 1', [at])
     const out = await w.run()
     if (!out.ok) return c.json(out.body, out.status)

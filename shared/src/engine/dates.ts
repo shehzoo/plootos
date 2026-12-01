@@ -17,6 +17,20 @@ export function todayInParis(now: Date = new Date()): IsoDate {
   return `${get('year')}-${get('month')}-${get('day')}`
 }
 
+/**
+ * An instant on a given day in Paris, for the simulated day (local and staging): the UTC time of
+ * day of `timestamp` on that day, or on the day before or after when only that one falls on it in
+ * Paris (late in the evening, UTC+1 or UTC+2), otherwise noon in Paris (night of a change of time).
+ */
+export function onParisDay(timestamp: string, day: IsoDate): string {
+  const at = new Date(`${day}${timestamp.slice(10)}`)
+  for (const shift of [0, -1, 1]) {
+    const candidate = new Date(at.getTime() + shift * 86_400_000)
+    if (todayInParis(candidate) === day) return candidate.toISOString()
+  }
+  return new Date(`${day}T11:00:00.000Z`).toISOString()
+}
+
 /** The current month in Paris, as 'YYYY-MM'. */
 export function currentMonthInParis(now: Date = new Date()): Month {
   return monthOf(todayInParis(now))
