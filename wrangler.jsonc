@@ -57,7 +57,7 @@
         {
           "binding": "DB",
           "database_name": "plootos",
-          "database_id": "00000000-0000-0000-0000-000000000000",
+          "database_id": "2d1b4621-2af4-4f6b-9d7f-0dd76244c0aa",
           "migrations_dir": "migrations"
         }
       ]
