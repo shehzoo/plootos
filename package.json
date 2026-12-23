@@ -12,7 +12,7 @@
     "design": "tsx scripts/design.ts"
   },
   "dependencies": {
-    "hono": "4.13.21",
+    "hono": "4.13.26",
     "jose": "6.2.18",
     "preact": "11.2.0",
     "read-excel-file": "9.3.20"
